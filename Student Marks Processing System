@@ -1,0 +1,43 @@
+import java.util.*;
+
+public class StudentMarks {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter number of students: ");
+        int n = sc.nextInt();
+        String[] names = new String[n];
+        int[][] marks = new int[n][5]; // 5 subjects
+        int[] total = new int[n];
+        double[] average = new double[n];
+
+        // Input
+        for (int i = 0; i < n; i++) {
+            System.out.print("Enter student name: ");
+            names[i] = sc.next();
+            System.out.println("Enter marks for 5 subjects:");
+            for (int j = 0; j < 5; j++) {
+                marks[i][j] = sc.nextInt();
+                total[i] += marks[i][j];
+            }
+            average[i] = total[i] / 5.0;
+        }
+
+        // Output
+        System.out.println("\nStudent Report:");
+        for (int i = 0; i < n; i++) {
+            System.out.println("Name: " + names[i]);
+            System.out.println("Total Marks: " + total[i]);
+            System.out.println("Average: " + average[i]);
+            System.out.println("Grade: " + getGrade(average[i]));
+            System.out.println("-----------------------------");
+        }
+    }
+
+    static String getGrade(double avg) {
+        if (avg >= 90) return "A+";
+        else if (avg >= 75) return "A";
+        else if (avg >= 60) return "B";
+        else if (avg >= 50) return "C";
+        else return "Fail";
+    }
+}
